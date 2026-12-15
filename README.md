@@ -8,12 +8,12 @@ I took `Qwen/Qwen2.5-0.5B` (base), continued pre-training it on about 1,800 page
 
 | | Result |
 |---|---|
-| Corpus | 12 PDFs, 1,817 pages → 1,631 clean pages (~715K tokens) |
-| CPT loss | 2.37 → 2.00 on fixed probe blocks (1 epoch, ~19 min on an M4 Pro) |
+| Corpus | 12 PDFs, 1,817 pages → 1,631 clean pages (734K tokens) |
+| CPT loss | 2.37 → 2.00 on fixed probe blocks (1 epoch, ~21 min on an M4 Pro) |
 | Domain perplexity | 10.64 → 8.49 (−20.2%) on a decontaminated held-out set |
-| General knowledge | 3/3 test facts retained |
+| General knowledge | 3/3 probe facts retained |
 | Instruction data | 120 pairs, 96 train / 24 eval |
-| QLoRA (Adapter B, r=16) | held-out ROUGE-L 0.089 → 0.121 |
+| QLoRA (Adapter B, r=16) | held-out ROUGE-L 0.094 → 0.131; answers end on EOS 24/24 (was 0/24) |
 
 The model now writes in the style of the RHEL docs and answers like an assistant. It still gets details wrong sometimes, which is expected at 0.5B parameters. The notebook covers this in more detail.
 
@@ -52,10 +52,10 @@ It picks CUDA, MPS or CPU automatically. On a T4 it falls back to fp16 because t
 
 ## Notes on a few choices
 
-- I pack into 1,024-token blocks, not the full 32k context. Qwen's 152k vocabulary makes the logits for a full-length sequence far too large for 24 GB.
+- I pack into 1,024-token blocks, not the full 32k context. With Qwen's 152k vocabulary, the logits alone for one 32k sequence take about 10 GB in bf16 (20 GB in fp32), before activations, gradients and optimizer state. That doesn't fit in 24 GB.
 - Qwen2.5 has no BOS token, so I use `<|endoftext|>` at both ends of each document.
-- The RHEL guides repeat a lot of procedure text. I strip any eval line that shares a 13-word run with the training pages; without that, about 15% of the eval tokens would have been training text.
-- `<|im_end|>` was never trained in the base model, so my first adapter couldn't learn to stop. Ending answers with `<|endoftext|>` fixed it.
+- The RHEL guides repeat a lot of procedure text. I drop any eval line where at least half the words are covered by a 13-word sequence from the training pages. Before that step, 13.9% of eval tokens sat in a 64-token run that also appears in training; after it, 0%.
+- My first adapter never learned to stop. `<|im_end|>` has the same small embedding norm as `<|im_start|>` in the base model, so it looks undertrained. Ending answers with `<|endoftext|>` fixed it.
 
 ## Team
 
