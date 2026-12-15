@@ -1,0 +1,8 @@
+step,pages_left,documents_left,removed,pct_removed
+0. Raw pages extracted,1817,12,0,0.0
+1. Empty pages removed (after header/footer strip),1797,12,20,1.1
+2. TOC / legal-notice pages removed,1737,12,60,3.3
+3. Length filter (>= 60 words),1659,12,78,4.5
+4a. Exact dedup,1655,12,4,0.2
+"4b. Near-dedup (MinHash, J>=0.8)",1631,12,24,1.5
+5. Language filter (English only),1631,12,0,0.0

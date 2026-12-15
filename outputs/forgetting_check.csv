@@ -1,0 +1,7 @@
+prompt,base model,base correct,CPT model,CPT correct,verdict
+The capital of France is,"Paris. It was founded in 843 by Charles Martel, a French king who conquered the Roman Empire and made it his own.
+Paris has been an important city for centuries. The city",True,"Paris. The population in 2014 was about 6,758,390.
+Paris has a long history and its name comes from the Latin word for “city”.",True,Retained
+Water boils at,212°F and ice melts at -30°F. What is the minimum temperature in Fahrenheit for which a mixture of water and alcohol will have an equilibrium vapor pressure that is equal to the,True,"212 °F or 100 °C and ice melts at -3.5 °F or 0 °C.
+The temperature of the water in a kettle is 8",True,Retained
+The speed of light is approximately,"300,000 kilometers per second. If the distance between two stars in space is measured to be 150 million kilometers using a telescope with an accuracy of ±2%,",True,"300,000 kilometers per second. If the distance between two stars in space were measured to be 150 million kilometers, how long would it take for a photon from",True,Retained
