@@ -1,30 +1,32 @@
-question,adapter off,adapter B on
-How do I configure a static IP address on a RHEL 9 server with nmcli?,"1. Display the current network settings:
+question,adapter off,off stopped on EOS,adapter B on,on stopped on EOS
+How do I configure a static IP address on a RHEL 9 server with nmcli?,"1. Display the current state of your network:
 # ip -6 route show
 default via 203.0.113.254 dev enp7s0 proto static metric 100
-2. Configure the IPv4 settings:
-a. Set the gateway to 198.51.100.1, the subnet mask to 255.255.255.0,
-and the default gateway to 203.0.113.254.
-b. Add the following lines in the","Use the ip command to set up a static IPv4 or IPv6 address, subnet mask, default gateway, DNS servers, and route for each interface in the network. Use the --add option when creating a new connection, and use the add-ipv4 or add-ipv6 options when editing an existing one."
+2. Configure the interface to use DHCPv6:
+# nmcli connection modify <connection_name> ipv6.dhcp6 yes
+CHAPTER 8. CONFIGURING NETWORK PROTECTIVE SOLUTIONS
+
+3. Set up IPv6 addresses for both interfaces, including DNS servers.
+a. For example, if you want to set up IPv6 addresses for both interfaces,",False,"Use the ip command to set up a static IPv4 or IPv6 address, subnet mask, default gateway, DNS servers, and route:",True
 What should the incident response team do during the containment phase of a security incident?,"1. Identify what is causing the problem.
-2. Determine how much time it takes to contain the issue, including any downtime or disruption caused by the outage.
-3. Create contingency plans for handling incidents in case they occur again.
+2. Determine how much time it will take to contain the issue, including any downtime or disruption that may occur as a result.
+3. Create contingency plans for handling incidents in case they arise.
 
 ITIVE
-What should be done when you receive notification that someone has been tricked into entering sensitive information?
+What should be done when you receive notification from your organization’s incident response team regarding a new threat?
 ITIVE
-1. Notify the organization’s legal department about the incident.
-2. Contact law enforcement agencies if necessary.
+1. Notify all relevant parties (e.g., internal and external) about the incident.
+2. Perform additional actions based on recommendations provided by the incident response team.
 ITIVE
-What should be done after identifying a vulnerability on your system?
+1. Update the organization’s incident policy accordingly.
 ITIVE
-1. Report the findings to the appropriate parties (e.g., internal","Containment involves isolating affected systems, devices or networks to prevent further damage until remediation is complete; it also includes restoring data from backups that were taken before containment was initiated."
+1",False,"Containment involves isolating affected systems, devices or networks to prevent further damage until remediation is complete; it also includes restoring data from backups that were taken before containment was initiated.",True
 A Linux file system is running out of space. What should an administrator check first?,"1. Check the /proc/mounts file to see if there are any mount points that use a large amount of disk space.
-2. If you find one, create a new mount point in the /etc/fstab file with a reasonable size limit for each
-mount point.
+2. If you find one, create a new mount point in the /etc/fstab file with a reasonable size for it.
 3. Create a new mount point by using the mount command:
-# mount -t <type> <path>
-4. Mount the directory or file system on top of it:
-# mount <directory_or_file_system_name>
-5. Remove all entries from the /proc/mounts file:
-# rm /proc","The most obvious indicator that a file system has run low on space is the lack of free space, which can be seen by using df -h or lsblk to display its statistics. Another sign is when you see a warning message about insufficient disk space in /usr/share/chronyc/log/messages, indicating it might have been corrupted."
+# mount -t <mount_point> <file_system>
+4. Mount the file system on top of the existing mount point:
+# mount <mount_point>/<file_system>
+5. List all mounted files systems to verify their usage:
+# lsblk --all
+6",False,"The most obvious indicator that a file system has run low on space is the lack of free space, which can be seen by using df -h or lsblk -f to display its statistics; it also shows how much disk space each part of the file system uses.",True
