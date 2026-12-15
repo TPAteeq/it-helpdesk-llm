@@ -1,0 +1,60 @@
+prompt,base,CPT,CPT + adapter B
+"To configure a static IP address on a RHEL 9 server with nmcli, you","can use the following command:
+
+```
+nmcli device add ipv4.addresses <IP_ADDRESS> netmask <NETMASK>
+```
+
+Replace `<IP_ADDRESS>` and `<NETMASK>` with your desired IPv4 addresses and subnet masks. For example, to set up an IPv4 address of `10.255.255.255` (all hosts) and","can use the following command:
+# nmcli connection modify <connection_name> ipv4.addresses '192.0.2.1/30'
+The IPv4 addresses are in CIDR notation.
+CHAPTER 6. CONFIGURING A NETWORK INTERFACE
+
+If your network uses DHCP or Stateless Address Autoconfiguration (SLAAC), you must specify
+the subnet mask and default gateway separately for each","can use the ip command to display its status. The output shows that the interface is up and has an IPv4 or IPv6 address.
+1. Display the status of the network interface:
+# ip link show enp7
+2: enp7: <BROADCAST,MULTICAST> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1"
+"During the containment phase of a security incident, the incident response team should","promptly notify relevant personnel and departments to ensure that they are aware of any changes in the situation. Is this statement correct?
+A. Correct
+B. Incorrect
+Answer:
+A
+
+Which of the following statements about the characteristics of the Internet is incorrect?
+A. The Internet has global network connections.
+B. It provides users with an open platform for information sharing.
+C. Users can access various types of","perform which of the following tasks?
+A. Collect and analyze evidence
+B. Perform vulnerability scanning on systems affected by the incident
+C. Identify and prioritize incidents based on their impact level
+D. Notify relevant parties about the status of the incident
+Answer:
+ABCD
+
+The main functions of an operating system include ____.
+A. Resource management
+B. System administration
+C. Data processing","focus on restoring services and minimizing damage. Which of these actions is most likely to be performed during this stage?
+A. Reinstalling all software from backups
+B. Shutting down affected systems or networks until they can be repaired or replaced
+C. Removing any remaining evidence before disposal
+D. Ensuring that no unauthorized access has been gained by removing removable media used in testing or training
+Answer"
+"If a Linux file system is running out of space, the first thing an administrator should check is","whether there are any ____.
+A. files
+B. directories
+C. links
+D. devices
+Answer:
+B
+
+The main function of the CPU in a computer is to _________. (Easy) (Basic Knowledge)
+A. Execute instructions and perform arithmetic operations
+B. Store data
+C. Read/write information from/to external storage media
+D. Control all hardware components within the","whether there are any unused files on the disk. The following steps can be used to identify which files have been moved or deleted:
+1. Use the df command to display information about all disks and their status.
+# df
+/dev/sda: 205G free, 43M reserved for extended snapshots, 689M used
+/dev/sdb: 76G","whether it uses swap. If so, how much free space does each swap area hold and what happens if all are used?"
