@@ -1,0 +1,11 @@
+# environments
+.venv/
+venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+
+# large / re-creatable files
+data/raw_pdfs/
+data/raw_txt/
+checkpoints/
