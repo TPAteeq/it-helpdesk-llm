@@ -63,5 +63,7 @@ Add your name and what you worked on here.
 
 | Name | Contribution |
 |---|---|
-| @TPAteeq | data pipeline, CPT, instruction set, QLoRA |
-| | |
+| Mohammed Ateequddin (@TPAteeq) | data pipeline, CPT, instruction set, QLoRA |
+| Gloria Thomas (@2025ab05159) | block size write-up in Step 2 (PR #1) |
+| Arathi K (@Arathi-bits) | separate CPT + QLoRA run on Colab (Ubuntu helpdesk docs) |
+| Vignesh K (@vignesh24feb) | reviewed the final notebook and results |
